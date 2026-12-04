@@ -12,6 +12,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;background:#F6F8F7;color:var(--t);font-family:Inter,system-ui,sans-serif}
 .ar{font-family:'Noto Naskh Arabic',serif;direction:rtl}
+.qsm{font-family:'Noto Naskh Arabic',serif;direction:rtl;font-size:1.12em}
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--l);padding:8px 14px;display:flex;align-items:center;gap:10px}
 .logo{font-family:'Noto Naskh Arabic',serif;font-weight:700;color:var(--g);font-size:26px;line-height:1}
 .logo small{display:block;font-family:Inter;font-size:11px;color:var(--o);font-weight:800;letter-spacing:.5px}
@@ -116,7 +117,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 <div class="toast" id="toast" hidden></div>
 
 <script src="ombor.js?v=358fe828"></script>
-<script src="imt.js?v=1f463e46"></script>
+<script src="imt.js?v=317fccb3"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -171,7 +172,7 @@ function boshla(){
   var h='',qi=0;QL=[];
   V.parts.forEach(function(p,pi){
     var mx=p.q.reduce(function(a,x){return a+x.b},0);
-    h+='<section class="part" id="p'+pi+'"><div class="ph"><i>'+fmt(mx)+' ball</i><b>Part '+(pi+1)+' · '+p.ico+' '+p.t+'</b><div class="ar">'+p.ko+'</div></div>';
+    h+='<section class="part" id="p'+pi+'"><div class="ph"><i>'+fmt(mx)+' ball</i><b><bdi class="qsm">الْقِسْمُ '+String(pi+1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi> · '+p.ico+' '+p.t+'</b><div class="ar">'+p.ko+'</div></div>';
     if(p.email)h+='<div class="email ar"><div class="eh"><span>مِنْ: '+p.email[0]+'</span><span>إِلَى: '+p.email[1]+'</span><span>الْمَوْضُوعُ: '+p.email[2]+'</span></div><div class="matn">'+p.matn+'</div></div>';
     else if(p.matn)h+='<div class="matn ar">'+p.matn+'</div>';
     var L=p.q.map(function(x){var i=qi++;QL.push({q:x,p:pi,i:i});return qHtml(i,x,p)});
@@ -180,7 +181,7 @@ function boshla(){
   });
   V.qolda.forEach(function(m){
     if(!m.yoz)return;
-    h+='<section class="part" id="p'+V.parts.length+'"><div class="ph"><i>'+m.max+' ball · ustoz</i><b>Part '+(V.parts.length+1)+' · 📝 Yozish</b><div class="ar">'+m.matn+'</div></div>'
+    h+='<section class="part" id="p'+V.parts.length+'"><div class="ph"><i>'+m.max+' ball · ustoz</i><b><bdi class="qsm">الْقِسْمُ '+String(V.parts.length+1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi> · 📝 Yozish</b><div class="ar">'+m.matn+'</div></div>'
       +(m.yordam&&m.yordam.length?'<div class="yordam">'+m.yordam.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>':'')
       +'<textarea id="insho" placeholder="...اُكْتُبْ هُنَا"></textarea><div class="izoh">Yozuvni ustoz tekshiradi.</div></section>';
   });
@@ -241,8 +242,8 @@ function tog(r){var x=r.q,v=J[r.i];if(v===undefined)return false;
 }
 function nums(){
   var L=QL.filter(function(r){return r.p==P});
-  $('nums').innerHTML='<b>Part '+(P+1)+'</b>'+L.map(function(r){var c=J[r.i]!==undefined?'ok':'';if(tek)c=tog(r)?'tog':'xat';return '<button class="'+c+'" data-s="'+r.i+'">'+(r.i+1)+'</button>'}).join('');
-  var n=nParts(),pb='';for(var p=0;p<n;p++)pb+='<button class="'+(p==P?'on':'')+'" data-p="'+p+'">Part '+(p+1)+'</button>';
+  $('nums').innerHTML='<b><bdi class="qsm">الْقِسْمُ '+String(P+1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi>'+'</b>'+L.map(function(r){var c=J[r.i]!==undefined?'ok':'';if(tek)c=tog(r)?'tog':'xat';return '<button class="'+c+'" data-s="'+r.i+'">'+(r.i+1)+'</button>'}).join('');
+  var n=nParts(),pb='';for(var p=0;p<n;p++)pb+='<button class="'+(p==P?'on':'')+'" data-p="'+p+'"><bdi class="qsm">الْقِسْمُ '+String(p+1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi></button>';
   $('parts').innerHTML=pb+'<button class="chk" id="chk">'+(tek?'Natija':'Tekshirish')+'</button>';
   $('old').disabled=P==0;$('kei').disabled=P==n-1;
 }
@@ -289,7 +290,7 @@ function natijaOyna(n){
   if(!n){try{n=JSON.parse(localStorage.getItem('onl_n_'+S.kalit))}catch(e){}}
   var e=document.createElement('div');e.className='ekran';
   var rows='';
-  if(n&&n.qism&&V)rows=V.parts.map(function(p,k){return '<tr><td>Part '+(k+1)+' · '+p.ico+' '+p.t+'</td><td>'+n.qism[k][0]+' / '+n.qism[k][1]+'</td></tr>'}).join('');
+  if(n&&n.qism&&V)rows=V.parts.map(function(p,k){return '<tr><td><bdi class="qsm">الْقِسْمُ '+String(k+1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi>'+' · '+p.ico+' '+p.t+'</td><td>'+n.qism[k][0]+' / '+n.qism[k][1]+'</td></tr>'}).join('');
   var ql=V?V.qolda.map(function(m){return '<tr><td>'+(m.yoz?'📝':'🗣')+' '+m.nom+' (ustoz)</td><td>___ / '+m.max+'</td></tr>'}).join(''):'';
   var av=n?(n.avto+' / '+n.max):((S.avto!=null?S.avto:'?')+' / '+(S.max!=null?S.max:'?'));
   e.innerHTML='<div><h2>'+(S.ism||'')+'</h2><div class="muh">Avtomatik tekshirilgan qism</div><div class="jami">'+av+'</div><table>'+rows+ql+'</table>'

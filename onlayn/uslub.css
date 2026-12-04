@@ -26,3 +26,4 @@ label{display:block;font-weight:800;margin:14px 0 6px}
 .err{color:var(--red);font-weight:800;font-size:15px;min-height:22px;margin-top:10px}
 .soft{color:var(--soft)}
 .dunes{position:fixed;left:0;right:0;bottom:0;width:100%;height:120px;z-index:-1}
+.qsm{font-family:"Noto Naskh Arabic",serif;direction:rtl;font-size:1.1em}

@@ -6,7 +6,7 @@
 <title>Tabassum — onlayn imtihonlar (ustoz)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="uslub.css?v=5c5724e5">
+<link rel="stylesheet" href="uslub.css?v=6a126fd9">
 <style>
 .wrap{max-width:1000px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
@@ -123,8 +123,8 @@ h1{font-size:28px;font-weight:900}
 <div class="toast" id="toast" hidden></div>
 
 <script src="ombor.js?v=358fe828"></script>
-<script src="imt.js?v=1f463e46"></script>
-<script src="ustoz_matn.js?v=194a019c"></script>
+<script src="imt.js?v=317fccb3"></script>
+<script src="ustoz_matn.js?v=9ee9e88a"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -271,7 +271,7 @@ h1{font-size:28px;font-weight:900}
     h += '<hr style="border:0;border-top:2px solid var(--line);margin:18px 0 6px"><b style="font-size:18px">Avtomatik tekshirilgan javoblar</b>';
     var i = 0;
     v.parts.forEach(function(p, k){
-      h += '<div class="ans"><h4>Part ' + (k + 1) + ' · ' + p.ico + ' ' + p.t + (x.qism ? ' — ' + x.qism[k] + ' ball' : '') + '</h4>';
+      h += '<div class="ans"><h4><bdi class="qsm">الْقِسْمُ '+String(k + 1).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+'</bdi>' + ' · ' + p.ico + ' ' + p.t + (x.qism ? ' — ' + x.qism[k] + ' ball' : '') + '</h4>';
       p.q.forEach(function(q){
         var a = j[i], togri, jav, tj;
         if (q.t == "mc"){ jav = a == null ? null : q.o[a]; tj = q.o[q.a]; togri = a === q.a; }
