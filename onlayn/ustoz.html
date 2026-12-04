@@ -123,8 +123,8 @@ h1{font-size:28px;font-weight:900}
 <div class="toast" id="toast" hidden></div>
 
 <script src="ombor.js?v=358fe828"></script>
-<script src="imt.js?v=7699a4d4"></script>
-<script src="ustoz_matn.js?v=9ee9e88a"></script>
+<script src="imt.js?v=bd111fb3"></script>
+<script src="ustoz_matn.js?v=204fc134"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
@@ -278,7 +278,7 @@ h1{font-size:28px;font-weight:900}
         else if (q.t == "sel"){ jav = a == null ? null : p.bank[a]; tj = p.bank[q.a]; togri = a === q.a; }
         else if (q.t == "inp"){ jav = a; tj = q.k; togri = a != null && q.a.indexOf(toza(a)) >= 0; }
         else { jav = a; tj = q.a[0]; togri = a != null && q.a.some(function(z){ return toza(z) === toza(a); }); }
-        h += '<div><span>' + (togri ? "✅" : "❌") + '</span><span>' + (i + 1) + '. ' + (q.s ? '<span class="ar">' + q.s + '</span>' : (q.img ? '🖼 rasm' : (q.svg ? '🖼 rasm' : ''))) +
+        h += '<div><span>' + (togri ? "✅" : "❌") + '</span><span>' + (i + 1) + '. ' + (q.s ? '<span class="ar">' + q.s + '</span>' : (q.uz ? q.uz : q.img ? '🖼 rasm' : (q.svg ? '🖼 rasm' : ''))) +
           '<small>Javobi: ' + (jav == null ? '—' : '<span class="ar">' + esc(jav) + '</span>') + (togri ? "" : ' · To\'g\'risi: <span class="ar">' + esc(tj) + '</span>') + '</small></span></div>';
         i++;
       });
