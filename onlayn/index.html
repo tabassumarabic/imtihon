@@ -96,10 +96,12 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 #kbP button.w2{grid-column:span 2;font:700 14px Inter,sans-serif}#kbP button.w4{grid-column:span 4;font:700 14px Inter,sans-serif}
 #kbP .kh{max-width:760px;margin:0 auto 6px;display:flex;justify-content:space-between;font:600 13px Inter,sans-serif;color:var(--s)}
 #kbP .kh button{font:700 13px Inter,sans-serif;padding:3px 10px}
+.vaqt{font:700 16px Inter,sans-serif;padding:5px 14px;border-radius:20px;background:var(--g2);color:var(--g);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vaqt.oz{background:#fde2e1;color:#c0392b;animation:vq 1s infinite}@keyframes vq{50%{opacity:.55}}
 </style>
 </head>
 <body>
-<header><div class="logo">التَّبَسُّمُ<small id="h-kit">TABASSUM</small></div><div class="ism"><b id="h-ism"></b><div class="ar" id="h-nom" style="font-size:15px"></div></div></header>
+<header><div class="logo">التَّبَسُّمُ<small id="h-kit">TABASSUM</small></div><div class="vaqt" id="vaqt" hidden></div><div class="ism"><b id="h-ism"></b><div class="ar" id="h-nom" style="font-size:15px"></div></div></header>
 <div class="pleer" id="pleer" hidden><button id="play" disabled>▶</button><div class="bar"><i id="bar"></i></div><div class="vq" id="vq">🎧 Ustoz o‘qib beradi</div></div>
 <main id="m"></main>
 <div class="arr" id="arr" hidden><button id="old" aria-label="Oldingi">‹</button><button id="kei" aria-label="Keyingi">›</button></div>
@@ -117,7 +119,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 <div class="toast" id="toast" hidden></div>
 
 <script src="ombor.js?v=358fe828"></script>
-<script src="imt.js?v=317fccb3"></script>
+<script src="imt.js?v=7699a4d4"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -165,10 +167,26 @@ function qHtml(i,x,p){
   if(x.t=='inp')return '<div class="sv ar" id="s'+i+'">'+n+s+'<input class="inp'+(x.num?' num':'')+'" data-q="'+i+'" '+(x.num?'inputmode="decimal" placeholder="0"':'placeholder="javob..."')+' autocomplete="off"></div>';
   if(x.t=='tiles')return '<div class="sv ar tiles" id="s'+i+'" data-q="'+i+'">'+n+s+'<div class="qat"></div><div class="hov">'+x.w.map(function(w,k){return '<button type="button" data-k="'+k+'">'+w+'</button>'}).join('')+'</div></div>';
 }
+function vaqtBosh(){
+  var m=E.vaqt,el=$('vaqt');if(!m||tek)return;
+  var k='onl_t_'+S.kalit,t0=0;try{t0=+localStorage.getItem(k)}catch(e){}
+  if(!t0){t0=Date.now();try{localStorage.setItem(k,t0)}catch(e){}}
+  var oxir=t0+m*60000,ogoh=false;el.hidden=false;
+  function yur(){
+    if(tek){el.hidden=true;clearInterval(iv);return}
+    var s=Math.max(0,Math.ceil((oxir-Date.now())/1000));
+    el.textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+    el.className='vaqt'+(s<=300?' oz':'');
+    if(s<=300&&s>0&&!ogoh){ogoh=true;toast('⏱ 5 daqiqa qoldi!')}
+    if(s<=0){clearInterval(iv);toast('⏱ Vaqt tugadi — imtihon topshirilmoqda');tekshir(true);if(tek)el.hidden=true}
+  }
+  var iv=setInterval(yur,1000);yur();
+}
 function boshla(){
   E=IMT[S.imtihon];V=E&&E.vars[S.variant];
   if(!V){document.body.innerHTML='<p style="padding:20px">Imtihon topilmadi. Ustozga ayting.</p>';return}
   $('h-ism').textContent=S.ism;$('h-nom').textContent=E.ar;$('h-kit').textContent='TABASSUM · '+E.kitob;
+  vaqtBosh();
   var h='',qi=0;QL=[];
   V.parts.forEach(function(p,pi){
     var mx=p.q.reduce(function(a,x){return a+x.b},0);
@@ -248,7 +266,7 @@ function nums(){
   $('old').disabled=P==0;$('kei').disabled=P==n-1;
 }
 $('nums').onclick=function(e){var b=e.target.closest('button[data-s]');if(b)$('s'+b.dataset.s).scrollIntoView({behavior:'smooth'})};
-$('parts').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='chk')tekshir();else ko(+b.dataset.p)};
+$('parts').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.id=='chk')tekshir(false);else ko(+b.dataset.p)};
 function ko(p){P=p;document.querySelectorAll('.part').forEach(function(s){s.classList.toggle('on',s.id=='p'+p)});scrollTo(0,0);nums()}
 $('old').onclick=function(){ko(P-1)};$('kei').onclick=function(){ko(P+1)};
 
@@ -259,12 +277,12 @@ function hisob(){
   QL.forEach(function(r){mx[r.p]+=r.q.b;if(tog(r))bal[r.p]+=r.q.b});
   return {bal:bal,mx:mx,avto:Math.round(bal.reduce(function(a,b){return a+b},0)),max:Math.round(mx.reduce(function(a,b){return a+b},0))};
 }
-function tekshir(){
-  if(tek){natijaOyna(NAT);return}
+function tekshir(avto){
+  if(tek){if(!avto)natijaOyna(NAT);return}
   var qol=QL.length-QL.filter(function(r){return J[r.i]!==undefined}).length;
   var yoz=V.qolda.some(function(m){return m.yoz});
   var msg=(qol?qol+' ta savolga javob berilmagan. ':'')+(yoz&&!INSHO.trim()?'Yozish qismi bo‘sh. ':'')+'Imtihonni topshirasizmi? Keyin o‘zgartirib bo‘lmaydi.';
-  if(!confirm(msg))return;
+  if(!avto&&!confirm(msg))return;
   var h=hisob();
   var jav={};QL.forEach(function(r){if(J[r.i]!==undefined)jav[r.i]=r.q.t=='tiles'?J[r.i].map(function(k){return r.q.w[k]}).join(' '):J[r.i]});
   var tugat=function(){tek=true;NAT={avto:h.avto,max:h.max,qism:h.bal.map(function(b,k){return [fmt(b),fmt(h.mx[k])]}),ism:S.ism};
@@ -275,7 +293,7 @@ function tekshir(){
   OMBOR.rpc('onl_topshir',{p_kalit:S.kalit,p_avto:h.avto,p_max:h.max,p_qism:h.bal.map(fmt),p_javob:jav,p_insho:INSHO.trim()||null}).then(function(d){
     if(d&&d.xato){toast(d.xato=='yopiq'?'Imtihon yopilgan yoki allaqachon topshirilgan':d.xato);$('chk').disabled=false;return}
     tugat();
-  }).catch(function(e){$('chk').disabled=false;toast('Yuborilmadi (internet). Qayta bosing: '+e.message)});
+  }).catch(function(e){$('chk').disabled=false;toast('Yuborilmadi (internet). Qayta bosing: '+e.message);if(avto)setTimeout(function(){tekshir(true)},10000)});
 }
 function belgila(){
   QL.forEach(function(r){var i=r.i,x=r.q,ok=tog(r);
