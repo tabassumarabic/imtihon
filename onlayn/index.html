@@ -103,7 +103,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 <body>
 <header><div class="logo">التَّبَسُّمُ<small id="h-kit">TABASSUM</small></div><div class="vaqt" id="vaqt" hidden></div><div class="ism"><b id="h-ism"></b><div class="ar" id="h-nom" style="font-size:15px"></div></div></header>
 <div class="pleer" id="pleer" hidden><button id="play" disabled>▶</button><div class="bar"><i id="bar"></i></div><div class="vq" id="vq">🎧 Ustoz o‘qib beradi</div></div>
-<main id="m"></main>
+<main id="m"><p id="yuk" style="text-align:center;padding:40px 16px;color:#888">⏳ Yuklanmoqda…</p></main>
 <div class="arr" id="arr" hidden><button id="old" aria-label="Oldingi">‹</button><button id="kei" aria-label="Keyingi">›</button></div>
 <nav id="nav" hidden><div class="nums" id="nums"></div><div class="parts" id="parts"></div></nav>
 
@@ -118,6 +118,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 </div></div>
 <div class="toast" id="toast" hidden></div>
 
+<script>window.onerror=function(m){var e=document.getElementById('yuk');if(e)e.innerHTML='⚠️ Sahifa ochilmadi. Brauzerni yangilang yoki Chrome’da oching.<br><small>'+m+'</small>'};</script>
 <script src="ombor.js?v=358fe828"></script>
 <script src="imt.js?v=af46a386"></script>
 <script>
@@ -128,7 +129,8 @@ var E,V,P=0,tek=false,J={},INSHO='';
 var qs=new URLSearchParams(location.search), SINOV=qs.get('sinov');
 function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3500)}
 function toza(s){return String(s||'').replace(/[ً-ْٰـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
-  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\p{L}\p{N}:]/gu,'')}
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(HARF,'')}
+var HARF;try{HARF=new RegExp('[^\\p{L}\\p{N}:]','gu')}catch(e){HARF=/[^A-Za-z0-9Ѐ-ӿ؀-ۿݐ-ݿ:]/g}
 function sakla(){if(!S)return;try{localStorage.setItem('onl_j_'+S.kalit,JSON.stringify({J:J,I:INSHO}))}catch(e){}}
 function yukla(){try{var d=JSON.parse(localStorage.getItem('onl_j_'+S.kalit)||'{}');J=d.J||{};INSHO=d.I||''}catch(e){}}
 
@@ -149,7 +151,7 @@ function start(){
   if(SINOV){S={kalit:'sinov_'+SINOV,ism:'Sinov (ustoz)',imtihon:SINOV,variant:qs.get('v')||'a'};yukla();boshla();return}
   var k=OMBOR.get('onl_kalit');
   if(!k){$('kir').hidden=false;return}
-  OMBOR.rpc('onl_holat',{p_kalit:k}).then(function(d){
+  Promise.race([OMBOR.rpc('onl_holat',{p_kalit:k}),new Promise(function(_,no){setTimeout(function(){no(new Error('vaqt'))},10000)})]).then(function(d){
     if(!d||d.xato){OMBOR.set('onl_kalit',null);$('kir').hidden=false;return}
     S=d;S.kalit=k;
     if(d.tugagan){E=IMT[S.imtihon];V=E&&E.vars[S.variant];natijaOyna(null);return}
@@ -163,7 +165,7 @@ function opsHtml(i,arr,ar1){return '<div class="op'+(ar1?' ar1':'')+'">'+arr.map
 function qHtml(i,x,p){
   var n='<span class="n">'+(i+1)+'</span>', s=x.s?'<span class="s ar">'+x.s+'</span>':'';
   if(x.t=='mc')return '<div class="sv ar" id="s'+i+'">'+n+s+(x.svg||'')+opsHtml(i,x.o,x.ar||x.o.some(function(o){return o.length>22}))+'</div>';
-  if(x.t=='sel')return '<div class="sv" id="s'+i+'">'+n+(x.uz?'<b class="uzs">'+x.uz+'</b>':'<img src="'+x.img+'" alt="">')<select data-q="'+i+'"><option value="">— tanlang —</option>'+p.bank.map(function(w,k){return '<option value="'+k+'">'+w+'</option>'}).join('')+'</select></div>';
+  if(x.t=='sel')return '<div class="sv" id="s'+i+'">'+n+(x.uz?'<b class="uzs">'+x.uz+'</b>':'<img src="'+x.img+'" alt="">')+'<select data-q="'+i+'"><option value="">— tanlang —</option>'+p.bank.map(function(w,k){return '<option value="'+k+'">'+w+'</option>'}).join('')+'</select></div>';
   if(x.t=='inp')return '<div class="sv ar" id="s'+i+'">'+n+s+'<input class="inp'+(x.num?' num':'')+'" data-q="'+i+'" '+(x.num?'inputmode="decimal" placeholder="0"':'placeholder="javob..."')+' autocomplete="off"></div>';
   if(x.t=='tiles')return '<div class="sv ar tiles" id="s'+i+'" data-q="'+i+'">'+n+s+'<div class="qat"></div><div class="hov">'+x.w.map(function(w,k){return '<button type="button" data-k="'+k+'">'+w+'</button>'}).join('')+'</div></div>';
 }
