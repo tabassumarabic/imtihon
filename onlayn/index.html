@@ -120,7 +120,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 
 <script>window.onerror=function(m){var e=document.getElementById('yuk');if(e)e.innerHTML='⚠️ Sahifa ochilmadi. Brauzerni yangilang yoki Chrome’da oching.<br><small>'+m+'</small>'};</script>
 <script src="ombor.js?v=358fe828"></script>
-<script src="imt.js?v=af46a386"></script>
+<script src="imt.js?v=dac69bbb"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -137,15 +137,15 @@ function yukla(){try{var d=JSON.parse(localStorage.getItem('onl_j_'+S.kalit)||'{
 // ---------- kirish ----------
 function xatoMatn(x){return {kod:"Kod noto‘g‘ri yoki imtihon yopilgan",ism:"Ism-familiyani to‘liq yozing",blok:"Ko‘p xato. 15 daqiqadan keyin urinib ko‘ring",topshirgan:"Siz bu imtihonni topshirib bo‘lgansiz"}[x]||x}
 $('kirish').onclick=function(){
-  var kod=$('kod').value.trim(),ism=$('ismi').value.trim();
+  var kod=$('kod').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,''),ism=$('ismi').value.replace(/\s+/g,' ').trim();
   if(!/^\d{5}$/.test(kod)){$('k-err').textContent='Kod 5 ta raqam';return}
   if(ism.length<3){$('k-err').textContent=xatoMatn('ism');return}
-  this.disabled=true;var b=this;
+  $('k-err').textContent='';this.disabled=true;var b=this;b.textContent='⏳ Tekshirilmoqda…';
   OMBOR.rpc('onl_kirish',{p_kod:kod,p_ism:ism}).then(function(d){
-    b.disabled=false;
+    b.disabled=false;b.textContent='Boshlash';
     if(d.xato){$('k-err').textContent=xatoMatn(d.xato);return}
     S=d;OMBOR.set('onl_kalit',d.kalit);$('kir').hidden=true;boshla();
-  }).catch(function(e){b.disabled=false;$('k-err').textContent='Internet xatosi: '+e.message});
+  }).catch(function(e){b.disabled=false;b.textContent='Boshlash';$('k-err').textContent='Internet xatosi: '+e.message});
 };
 function start(){
   if(SINOV){S={kalit:'sinov_'+SINOV,ism:'Sinov (ustoz)',imtihon:SINOV,variant:qs.get('v')||'a'};yukla();boshla();return}
